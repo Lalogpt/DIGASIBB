@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Me dejas besarte las shishis y la cola bb?</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ff6b9d, #c44569);
+            color: white;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            position: relative;
+            transition: opacity 0.5s ease;
+        }
+        .hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        .heart {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 2rem;
+            animation: float 6s infinite ease-in-out;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            padding: 20px;
+            transition: opacity 0.5s ease;
+        }
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        .buttons {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+        #yesBtn {
+            background: linear-gradient(45deg, #ff6b9d, #c44569);
+            color: white;
+            transform: scale(1);
+        }
+        #noBtn {
+            background: #ccc;
+            color: #333;
+        }
+        #message {
+            margin-top: 20px;
+            font-size: 1.5rem;
+            font-style: italic;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.5s ease;
+        }
+        /* Pantalla final */
+        .final-screen {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+        .final-screen.show {
+            display: flex;
+            opacity: 1;
+        }
+        .final-message {
+            font-size: 4rem;
+            font-weight: bold;
+            font-style: italic;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            animation: bounceIn 1s ease;
+        }
+        @keyframes bounceIn {
+            0% { transform: scale(0); opacity: 0; }
+            50% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        /* Confeti */
+        .confetti {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+        }
+        .confetti-piece {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #fff;
+            animation: fall 3s linear infinite;
+        }
+        .confetti-piece:nth-child(odd) { background: #ff6b9d; }
+        .confetti-piece:nth-child(even) { background: #c44569; }
+        .confetti-piece:nth-child(3n) { background: #ffd93d; }
+        @keyframes fall {
+            0% { transform: translateY(-100vh) rotate(0deg); }
+            100% { transform: translateY(100vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts" id="hearts"></div>
+    <div class="container" id="mainScreen">
+        <h1>¿Me dejas besarte las shishis y la cola bb? 💖</h1>
+        <div class="buttons">
+            <button id="yesBtn">Sí</button>
+            <button id="noBtn">No</button>
+        </div>
+        <div id="message"></div>
+    </div>
+    <div class="final-screen" id="finalScreen">
+        <div class="final-message">pero si ehhh ya se guardo la respuesta te amooo wujuuu</div>
+        <div class="confetti" id="confetti"></div>
+    </div>
+
+    <script>
+        // Crear corazones flotantes
+        const heartsContainer = document.getElementById('hearts');
+        for (let i = 0; i < 20; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent = '❤️';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDelay = Math.random() * 6 + 's';
+            heartsContainer.appendChild(heart);
+        }
+
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const message = document.getElementById('message');
+        const mainScreen = document.getElementById('mainScreen');
+        const finalScreen = document.getElementById('finalScreen');
+        const confettiContainer = document.getElementById('confetti');
+
+        let scale = 1;
+        const frases = [
+            "Segura? 😏",
+            "Yadale que sí, amorcito 💕",
+            "Como que no quieres... ¡Vamos! ❤️",
+            "Añele, mi vida, di que sí 😘",
+            "No me rompas el corazón, di sí 🙏",
+            "Piensa en lo bonito que sería... 🌹",
+            "¡Solo un clic y seremos felices! 💑"
+        ];
+
+        noBtn.addEventListener('click', () => {
+            scale += 0.2; // El botón Sí crece
+            yesBtn.style.transform = `scale(${scale})`;
+            message.textContent = frases[Math.floor(Math.random() * frases.length)];
+            message.style.opacity = 1;
+            setTimeout(() => message.style.opacity = 0, 2000); // Desaparece después de 2s
+        });
+
+        yesBtn.addEventListener('click', () => {
+            // Fade out de la pantalla principal
+            mainScreen.style.opacity = 0;
+            setTimeout(() => {
+                mainScreen.style.display = 'none';
+                // Mostrar pantalla final con animación
+                finalScreen.classList.add('show');
+                // Crear confeti
+                for (let i = 0; i < 100; i++) {
+                    const piece = document.createElement('div');
+                    piece.className = 'confetti-piece';
+                    piece.style.left = Math.random() * 100 + '%';
+                    piece.style.animationDelay = Math.random() * 3 + 's';
+                    confettiContainer.appendChild(piece);
+                }
+            }, 500); // Tiempo de "carga" (0.5s)
+        });
+    </script>
+</body>
+</html>
